@@ -1,0 +1,26 @@
+﻿@using System.Linq
+@model IEnumerable<ServiceBookingApp.Models.Booking>
+@{
+    ViewData["Title"] = "Bookings Calendar";
+}
+
+<h1>Bookings</h1>
+
+<div id="schedule-container" style="height: 600px;"></div>
+
+@section Scripts {
+    <link href="https://cdn.syncfusion.com/ej2/26.2.10/material.css" rel="stylesheet" />
+    <script src="https://cdn.syncfusion.com/ej2/26.2.10/dist/ej2.min.js"></script>
+    <script>
+        var bookings = @Html.Raw(Json.Serialize((Model ?? Enumerable.Empty<ServiceBookingApp.Models.Booking>()).ToList()));
+        var app = new ej.schedule.Schedule({
+            height: '550px',
+            selectedDate: new Date(2026, 2, 23),
+            eventSettings: { dataSource: bookings },
+            views: ['Week', 'Month']
+        });
+        app.appendTo('#schedule-container');
+    </script>
+}
+
+
